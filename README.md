@@ -43,7 +43,34 @@ The additional script `run_ebn0_comparison.m` uses unit energy per bit, equal bi
 - BPSK and Gray-labelled QPSK BER: Q(sqrt(2 gamma)) = 0.5 erfc(sqrt(gamma)).
 - QPSK SER: 2p - p², where p is the theoretical BER for either independent quadrature.
 
-The script tests 200,000 bits for each scheme at ten Eb/N0 values from -6 to 12 dB, corresponding to 100,000 QPSK symbols per setting. It records actual error counts as well as BER/SER, and displays a one-sided 95% binomial upper bound when zero errors are observed. The new comparison is a proposed evaluation implemented in code, not a completed MATLAB experiment; its results must be generated locally before claiming measured performance.
+The script tests 200,000 bits for each scheme at ten Eb/N0 values from -6 to 12 dB, corresponding to 100,000 QPSK symbols per setting. It records actual error counts as well as BER/SER, and displays a one-sided 95% binomial upper bound when zero errors are observed. The author subsequently executed this AI-assisted portfolio extension locally in MATLAB. The measured results are documented below.
+
+## Verified local MATLAB results (December 2026)
+
+The author executed the normalized comparison locally in MATLAB and uploaded the resulting numerical data and figure. The experiment used 4,000,000 total simulated bit transmissions (2,000,000 per modulation scheme), including 1,000,000 QPSK symbol transmissions, across ten Eb/N0 conditions.
+
+| Eb/N0 (dB) | BPSK BER | QPSK BER | Theoretical BER | QPSK SER | Theoretical QPSK SER |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| -6 | 0.23852 | 0.23772 | 0.23923 | 0.41916 | 0.42123 |
+| -4 | 0.18551 | 0.18543 | 0.18611 | 0.33706 | 0.33759 |
+| -2 | 0.12955 | 0.13048 | 0.13064 | 0.24364 | 0.24422 |
+| 0 | 0.078185 | 0.077475 | 0.078650 | 0.14893 | 0.15111 |
+| 2 | 0.037220 | 0.037210 | 0.037506 | 0.073230 | 0.073606 |
+| 4 | 0.012505 | 0.012625 | 0.012501 | 0.025080 | 0.024845 |
+| 6 | 0.0023000 | 0.0025150 | 0.0023883 | 0.0050200 | 0.0047709 |
+| 8 | 0.00017000 | 0.00025500 | 0.00019091 | 0.00051000 | 0.00038178 |
+| 10 | 0* | 0* | 0.0000038721 | 0* | 0.0000077442 |
+| 12 | 0* | 0* | 9.0060e-9 | 0* | 1.8012e-8 |
+
+*Zero denotes zero observed errors in the finite sample, not a true zero error probability.*
+
+![MATLAB simulation of BPSK and QPSK error rates over AWGN](results/ebn0_comparison.png)
+
+The simulation broadly agrees with the theoretical curves and illustrates the equal theoretical bit-error performance of coherent BPSK and Gray-labelled QPSK at equal Eb/N0. Differences between measured error rates are expected from finite Monte Carlo sampling. At 10 and 12 dB, no bit errors were observed in 200,000 bits per scheme and no symbol errors were observed in 100,000 QPSK symbols per setting.
+
+For zero observed errors in n independent Bernoulli trials, the exact one-sided 95% binomial upper confidence limit is 1 - 0.05^(1/n). The corresponding upper limits are 1.49785e-5 for each BER test and 2.99569e-5 for each QPSK SER test. The plot shows those limits rather than zero on the logarithmic axis. These are individual test confidence limits, not simultaneous bounds across all conditions.
+
+**Artifacts:** [Complete numerical CSV](results/ebn0_comparison.csv) · [MATLAB figure](results/ebn0_comparison.png). The exported figure uses a dark theme, making the black theoretical curves less visible; the CSV provides the underlying numerical values.
 
 ## Run the experiments
 
@@ -69,7 +96,9 @@ The final script produces `results/ebn0_comparison.csv` and `results/ebn0_compar
 │   ├── lab7_binary_ber.m
 │   └── lab9_qpsk_ser.m
 └── results/
-    └── historical_observations.md
+    ├── historical_observations.md
+    ├── ebn0_comparison.csv
+    └── ebn0_comparison.png
 ```
 
 ## Limitations and future work
@@ -82,4 +111,4 @@ The final script produces `results/ebn0_comparison.csv` and `results/ebn0_compar
 
 ## Academic provenance
 
-This repository originated from Digital Communication laboratory coursework completed with AI assistance. Lab 4 was adapted to replace the student's identifying input with synthetic digits and consolidate the modulation loops. Lab 7 retains the original method with an equivalent erfc expression replacing qfunc. Lab 9 retains the original algorithm with corrected mapping comments. The normalized Eb/N0 comparison and repository documentation were prepared with AI assistance. The archived code and result plots were inspected, but the uploaded MATLAB scripts have not yet been executed during portfolio preparation. Instructor-provided materials and original figures are not redistributed; confirm publication permissions before making this repository public.
+This repository originated from Digital Communication laboratory coursework completed with AI assistance. Lab 4 was adapted to replace the student's identifying input with synthetic digits and consolidate the modulation loops. Lab 7 retains the original method with an equivalent erfc expression replacing qfunc. Lab 9 retains the original algorithm with corrected mapping comments. The normalized Eb/N0 comparison and repository documentation were prepared with AI assistance. The archived code and result plots were inspected. The author subsequently executed the normalized comparison locally in MATLAB and uploaded its CSV and figure; the new comparison's results are verified against those artifacts. The adapted original lab scripts are not separately verified by this run. Instructor-provided materials and original figures are not redistributed; confirm publication permissions before making this repository public.
